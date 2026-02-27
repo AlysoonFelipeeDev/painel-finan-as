@@ -1,4 +1,4 @@
-import { createContext, useState, type ReactNode, } from "react";
+import { createContext, useContext, useState, type ReactNode, } from "react";
 import type { Transaction } from "../types/transaction";
 import type { TransactionContextType } from "../types/transaction-context";
 
@@ -31,3 +31,7 @@ export function TransactionProvider({children} : TransactionProviderProps){
         </TransactionContext.Provider>
     )
 } 
+
+export function useTransactions() {
+    return useContext(TransactionContext)
+}
