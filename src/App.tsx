@@ -1,5 +1,9 @@
+import TransactionForm from "./components/TransactionForm"
+
 function App() {
-  return <h1>Mini Controle Financeiro</h1>
+  return (
+    <TransactionForm/>
+  )
 }
 
 export default App
