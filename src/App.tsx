@@ -1,14 +1,12 @@
 import Dashboard from "./components/Dashboard"
-import TransactionForm from "./components/TransactionForm"
-import TransactionList from "./components/TransactionList"
-
+import AppLayout from "./layout/AppLayout"
 
 function App() {
   return (
     <>
-      <Dashboard/>
-      <TransactionForm />
-      <TransactionList />
+      <AppLayout>
+        <Dashboard/>
+      </AppLayout>
 
     </>
   )
