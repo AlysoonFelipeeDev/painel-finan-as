@@ -1,5 +1,6 @@
 import styled from 'styled-components'
 import Sidebar from './Sidebar'
+import Header from './Header'
 
 type AppLayoutProps = {
     children: React.ReactNode
@@ -10,6 +11,7 @@ export default function AppLayout({children} : AppLayoutProps){
         <Container>
             <Sidebar/>
             <MainContent>
+                <Header/>
                 {children}
             </MainContent>
         </Container>
