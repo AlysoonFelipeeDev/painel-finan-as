@@ -1,3 +1,4 @@
+import TransactionList from "../components/TransactionList"
 import { useTransactions } from "../context/TransactionContext"
 import {formatCurrency } from "../utils/formartCurrency"
 
@@ -12,6 +13,7 @@ export default function Dashboard() {
             <div>
                 <h3>Saldo : {formatCurrency(balance)} </h3>
             </div>
+            <TransactionList/>
         </>
     )
 }
