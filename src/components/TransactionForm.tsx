@@ -1,8 +1,13 @@
 import { useState } from "react"
 import { useTransactions } from "../context/TransactionContext"
 import {v4 as uuidv4} from 'uuid'
+import styled from "styled-components"
 
-export default function TransactionForm() {
+type TransactionFormProps = {
+    onCloseModal: () => void
+}
+
+export default function TransactionForm({onCloseModal} : TransactionFormProps) {
     const { addTransaction } = useTransactions()
     const [title, setTitle] = useState<string>("")
     const [amount, setAmount] = useState<number>(0)
@@ -16,11 +21,13 @@ export default function TransactionForm() {
         setTitle('')
         setAmount(0)
         setType('income')
+
+        onCloseModal()
     }
 
     return (
         <>
-            <form onSubmit={handleSubmit}>
+            <Form onSubmit={handleSubmit}>
                 <label htmlFor="nome">Nome: </label>
                 <input 
                     id="nome"
@@ -43,7 +50,22 @@ export default function TransactionForm() {
                     <option value='expense'>Despesa</option>
                 </select>
                 <button type="submit">Adicionar Transação</button>
-            </form>
+            </Form>
         </>
     )
 }
+
+const Form = styled.form`
+    display: flex;
+    flex-direction: column;
+    label {
+        margin-top: 10px;
+    }
+    input {
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+    select {
+        margin-bottom: 10px
+    }
+`

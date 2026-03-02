@@ -1,18 +1,31 @@
 import styled from 'styled-components'
 import Sidebar from './Sidebar'
 import Header from './Header'
+import { useState } from 'react'
+import TransactionModal from './TransactionModal'
 
 type AppLayoutProps = {
     children: React.ReactNode
 }
 
 export default function AppLayout({children} : AppLayoutProps){
+    const [isModalOpen, setIsModalOpen] = useState(false)
+
+    function onOpenModal(){
+        setIsModalOpen(true)
+    }
+
+    function onCloseModal(){
+        setIsModalOpen(false)
+    }
+
     return (
         <Container>
             <Sidebar/>
             <MainContent>
-                <Header/>
+                <Header onOpenModal={onOpenModal}/>
                 {children}
+                <TransactionModal isOpen={isModalOpen} onCloseModal={onCloseModal}/>
             </MainContent>
         </Container>
     )

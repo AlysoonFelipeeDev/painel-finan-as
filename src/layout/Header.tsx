@@ -1,6 +1,10 @@
 import styled from "styled-components"
 
-export default function Header() {
+type HeaderProps = {
+    onOpenModal: () => void
+}
+
+export default function Header({onOpenModal} : HeaderProps) {
     return (
         <>
         <Container>
@@ -10,7 +14,7 @@ export default function Header() {
         <Separator/>
         <Container>
             <div>FinOps Plataforma</div>
-            <AddTransaction>+ Nova Transação</AddTransaction>
+            <AddTransaction onClick={onOpenModal}>+ Nova Transação</AddTransaction>
         </Container>
         </>
     )
