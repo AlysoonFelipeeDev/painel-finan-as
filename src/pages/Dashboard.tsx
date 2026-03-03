@@ -13,7 +13,6 @@ export default function Dashboard() {
             <div>
                 <h3>Saldo : {formatCurrency(balance)} </h3>
             </div>
-            <TransactionList/>
         </>
     )
 }

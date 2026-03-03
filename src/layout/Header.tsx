@@ -24,12 +24,12 @@ const Container = styled.div`
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 20px
+    margin: 20px 20px 0px 20px;
 `
 
 const Separator = styled.div`
     border: 1px solid black;
-    margin: 20px;
+    margin: 10px 20px;
 `
 
 const AddTransaction = styled.button`
