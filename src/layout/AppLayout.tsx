@@ -4,6 +4,7 @@ import Header from './Header'
 import { useState } from 'react'
 import TransactionModal from './TransactionModal'
 import TransactionList from '../components/TransactionList'
+import SummaryCard from '../components/SummaryCard'
 
 type AppLayoutProps = {
     children: React.ReactNode
@@ -28,10 +29,7 @@ export default function AppLayout({children} : AppLayoutProps){
                     <Header onOpenModal={onOpenModal}/>
                 </ContainerHeader>
                 <ContainerData>
-                    <div>{children}</div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
+                    <SummaryCard/>
                 </ContainerData>
                 <ContainerDashboard><TransactionList/></ContainerDashboard>
                 <TransactionModal isOpen={isModalOpen} onCloseModal={onCloseModal}/>
@@ -59,11 +57,6 @@ const ContainerData = styled.div`
     grid-template-columns: 1fr 1fr 1fr 1fr;
     margin: 10px 20px;
     gap: 10px;
-    div {
-        display: flex;
-        width: 100%;
-        border: 1px solid;
-    }
 `
 
 const ContainerDashboard = styled.div`

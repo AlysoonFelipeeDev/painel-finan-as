@@ -33,6 +33,7 @@ footer, header, hgroup, menu, nav, section {
 }
 body {
 	line-height: 1;
+	background-color: #E0E2E7;
 }
 ol, ul {
 	list-style: none;
