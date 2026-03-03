@@ -1,7 +1,8 @@
 import styled from "styled-components"
+import type { SummaryData } from "../types/summary"
 
 export default function SummaryCard() {
-    const summaries = [
+    const summaries: SummaryData[] = [
         {title: 'Receitas', value: 'R$7,500', type: 'income', percentage: '+12%'},
         {title: 'Despesas', value: 'R$2,500', type: 'expenses', percentage: '+8%'},
         {title: 'Saldo Líquido', value: 'R$5,500', type: 'netBalance', percentage: '+12%'},
