@@ -9,16 +9,17 @@ type TransactionFormProps = {
 
 export default function TransactionForm({onCloseModal} : TransactionFormProps) {
     const { addTransaction } = useTransactions()
-    const [title, setTitle] = useState<string>("")
+    const [description, setDescription] = useState<string>("")
     const [amount, setAmount] = useState<number>(0)
     const [type, setType] = useState<'income' | 'expense'>('income')
+    const [date, setDate] = useState<string>('')
 
     function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault()
-        const newTransaction = {id: uuidv4(),title, amount, type}
+        const newTransaction = {id: uuidv4(),description, amount, type, date}
         addTransaction(newTransaction)
 
-        setTitle('')
+        setDescription('')
         setAmount(0)
         setType('income')
 
@@ -32,8 +33,8 @@ export default function TransactionForm({onCloseModal} : TransactionFormProps) {
                 <input 
                     id="nome"
                     type="text"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
                 />
                 <label htmlFor="valor">Valor: </label>
                 <input
@@ -49,6 +50,7 @@ export default function TransactionForm({onCloseModal} : TransactionFormProps) {
                     <option value='income'>Receita</option>
                     <option value='expense'>Despesa</option>
                 </select>
+                <input type="date" value={date} onChange={(e) => setDate(e.target.value)}/>
                 <button type="submit">Adicionar Transação</button>
             </Form>
         </>
