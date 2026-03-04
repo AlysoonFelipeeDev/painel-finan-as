@@ -1,6 +1,7 @@
 export type Transaction = {
     id: string;
-    title: string;
+    description: string;
     amount: number;
-    type: "income" | "expense"
+    type: "income" | "expense";
+    date: string
 }
