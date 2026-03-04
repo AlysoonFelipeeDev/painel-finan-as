@@ -63,9 +63,19 @@ const Form = styled.form`
     }
     input {
         margin-bottom: 10px;
-        border-radius: 10px;
+        border-radius: 5px;
+        border: 1px solid;
+        padding: 5px;
     }
     select {
         margin-bottom: 10px
+    }
+    button {
+        border: none;
+        padding: 5px;
+        border-radius: 10px;
+        background-color: #4D6890;
+        color: #FFF;
+        cursor: pointer;
     }
 `

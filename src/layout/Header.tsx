@@ -8,12 +8,12 @@ export default function Header({onOpenModal} : HeaderProps) {
     return (
         <>
         <Container>
-            <div>Olá, João</div>
-            <div>João Almeida</div>
+            <p>Olá, João</p>
+            <p>João Almeida</p>
         </Container>
         <Separator/>
         <Container>
-            <div>FinOps Plataforma</div>
+            <Title>FinOps Plataforma</Title>
             <AddTransaction onClick={onOpenModal}>+ Nova Transação</AddTransaction>
         </Container>
         </>
@@ -25,10 +25,14 @@ const Container = styled.div`
     justify-content: space-between;
     align-items: center;
     margin: 20px 20px 0px 20px;
+    p {
+        font-size: 1.1em;
+        font-weight: 600;
+    }
 `
 
 const Separator = styled.div`
-    border: 1px solid black;
+    border: 1px solid rgba(65, 5, 5, 0.05);;
     margin: 10px 20px;
 `
 
@@ -39,5 +43,9 @@ const AddTransaction = styled.button`
     color: #FFFF;
     padding: 10px;
     border-radius: 10px;
+`
 
+const Title = styled.h1 `
+    font-size: 1.5em;
+    font-weight: 600;
 `

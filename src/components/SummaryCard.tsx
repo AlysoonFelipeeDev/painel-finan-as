@@ -28,6 +28,7 @@ const ContainerSummary = styled.div`
     background-color: #fff;
     border-radius: 10px;
     padding: 10px;
+    box-shadow: 0 4px 6px rgba(65, 5, 5, 0.05);
 `
 const Title = styled.h1`
     font-size: 1em;

@@ -6,11 +6,7 @@ import TransactionModal from './TransactionModal'
 import TransactionList from '../components/TransactionList'
 import SummaryCard from '../components/SummaryCard'
 
-type AppLayoutProps = {
-    children: React.ReactNode
-}
-
-export default function AppLayout({children} : AppLayoutProps){
+export default function AppLayout(){
     const [isModalOpen, setIsModalOpen] = useState(false)
 
     function onOpenModal(){
@@ -60,6 +56,5 @@ const ContainerData = styled.div`
 `
 
 const ContainerDashboard = styled.div`
-    border: 1px solid;
     margin: 10px 20px;
 `

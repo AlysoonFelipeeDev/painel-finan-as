@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { useTransactions } from "../context/TransactionContext"
 import { formatCurrency } from "../utils/formartCurrency"
+import styled from "styled-components"
 
 export default function TransactionList(){
     const { transactions } = useTransactions()
@@ -14,25 +15,119 @@ export default function TransactionList(){
 
     return (
         <>
-            <button onClick={() => setFilter('all')}>Transações</button>
-            <button onClick={() => setFilter('income')}>Receitas</button>
-            <button onClick={() => setFilter('expense')}>Despesas</button>
+            <TableContainer>
+            <FilterContainer>
+                <Choices 
+                    className={filter === 'all' ? 'active' : ''} 
+                    onClick={() => setFilter('all')}    
+                >
+                    Transações
+                </Choices> 
+                <Choices 
+                    className={filter === 'income' ? 'active' : ''}
+                    onClick={() => setFilter('income')}
+                >
+                    Receitas
+                </Choices> 
+                <Choices
+                    className={filter === 'expense' ? 'active' : ''} 
+                    onClick={() => setFilter('expense')}
+                >
+                    Despesas
+                </Choices> 
+            </FilterContainer>
             {filteredTransactions.length === 0 ?
                 <p>Ainda não foram adicionados transações</p> 
                 :
-            <ul>
-                {filteredTransactions.map(transaction => 
-                    <li 
-                    key={transaction.id}
-                    style={{color: transaction.type === 'income' ? 'green' : 'red'}}
-                    >
-                        {transaction.title} 
-                        {formatCurrency(transaction.amount)}
-                    </li>
-                )}
-            </ul>
-
+                <Table>
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Tipo</th>
+                            <th>Data</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {filteredTransactions.map(transaction =>
+                            <tr
+                            key={transaction.id}
+                            style={{color: transaction.type === 'income' ? 'green' : 'red'}}
+                            >
+                                <td>{transaction.title}</td>
+                                <td>
+                                    <StatusTag type={transaction.type as 'income' | 'expense'}>
+                                        {transaction.type === 'income' ? 'Receita' : 'Despesa'}
+                                    </StatusTag>
+                                </td>
+                                <td>2026</td>
+                                <td style={{ color: transaction.type === 'income' ? "#198f69" : "#d11d1d" }}> {formatCurrency(transaction.amount)}</td>
+                            </tr>
+                        )}
+                    </tbody>
+                </Table>
             }
+            </TableContainer>
         </>
     )
 }
+
+const FilterContainer = styled.div`
+    background-color: #e4e4e4;
+    padding: 5px;
+    border-radius: 12px 12px 0 0;
+    margin-bottom: 10px
+`
+
+const Choices = styled.button `
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    margin-right: 10px;
+    background-color: #e4e4e4;
+    color: #717A89;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    &:hover {
+        background-color: #2A66AF;
+        color: #fff;
+    } &.active {
+        background-color: #2A66AF;
+        color: #fff
+    }
+`
+
+const TableContainer = styled.div`
+    border-radius: 12px;
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+`
+
+const Table = styled.table`
+    width: 100%;
+    margin: 0  5px;
+    border-collapse: collapse;
+    text-align: left;
+    th {
+        color: #888;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        padding: 12px 15px;
+        border-bottom: 2px solid #f8f9fa;
+    }
+    td {
+        padding: 15px;
+        border-bottom: 1px solid #f8f9fa;
+        font-size: 0.95rem;
+        color: #333;
+    }
+`
+
+const StatusTag = styled.span<{type: 'income' | 'expense'}>`
+    background-color: ${props => props.type === 'income' ? "#E5EEF2":"#F3E6E6"};
+    color:${props => props.type === 'income' ? "#3F686B":"#A45357"};
+    border-radius: 5px;
+    padding: 5px 8px;
+    box-shadow: 0 4px 6px rgba(65, 5, 5, 0.05);
+`

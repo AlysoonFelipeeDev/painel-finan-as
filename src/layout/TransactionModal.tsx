@@ -27,8 +27,8 @@ const StyledContent = styled(Dialog.Content)`
     padding: 20px;
     position: fixed;
     top: 20%;
-    left: 50%;
-    max-width: 450px;
+    left: 30%;
+    width: 50%;
     max-height: 85vh;
 `
 
@@ -48,4 +48,5 @@ const CloseModal = styled.button`
     border: none;
     border-radius: 5px;
     color: #ffff;
+    padding: 5px 8px;
 `
