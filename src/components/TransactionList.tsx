@@ -54,13 +54,13 @@ export default function TransactionList(){
                             key={transaction.id}
                             style={{color: transaction.type === 'income' ? 'green' : 'red'}}
                             >
-                                <td>{transaction.title}</td>
+                                <td>{transaction.description}</td>
                                 <td>
                                     <StatusTag type={transaction.type as 'income' | 'expense'}>
                                         {transaction.type === 'income' ? 'Receita' : 'Despesa'}
                                     </StatusTag>
                                 </td>
-                                <td>2026</td>
+                                <td>{transaction.date}</td>
                                 <td style={{ color: transaction.type === 'income' ? "#198f69" : "#d11d1d" }}> {formatCurrency(transaction.amount)}</td>
                             </tr>
                         )}
