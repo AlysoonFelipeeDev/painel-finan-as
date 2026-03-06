@@ -40,10 +40,15 @@ export function TransactionProvider({children} : TransactionProviderProps){
         }
     }
 
-    function deleteTransaction(id: string){
-        const updateTransactions = transactions.filter(transaction => transaction.id !== id)
-        setTransactions(updateTransactions)
+    async function deleteTransaction(id: string){
+        try {
+            await transactionsService.deleteTransaction(id)
+            setTransactions(prev => prev.filter(transaction => transaction.id !== id))
+        } catch (error) {
+            console.error(error)
+        }
     }
+
     return (
         <TransactionContext.Provider value={{
             transactions, 
