@@ -1,6 +1,7 @@
-import { createContext, useContext, useState, type ReactNode, } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode, } from "react";
 import type { Transaction } from "../types/transaction";
 import type { TransactionContextType } from "../types/transaction-context";
+import { transactionsService } from "../services/transactionsService";
 
 export const TransactionContext = createContext(
     {} as TransactionContextType
@@ -12,6 +13,23 @@ type TransactionProviderProps = {
 
 export function TransactionProvider({children} : TransactionProviderProps){
     const [transactions, setTransactions] = useState<Transaction[]>([])
+    const [loading, setLoading] = useState<boolean>(false)
+
+    async function loadTransactions(){
+        try {
+            setLoading(true)
+            const data = await transactionsService.getTransactions()
+            setTransactions(data)
+        } catch (error) {
+            console.error("Erro ao carregar transações")
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    useEffect(() => {
+        loadTransactions()
+    }, [])
 
     function addTransaction(transaction : Transaction){
         setTransactions([...transactions, transaction])
