@@ -31,8 +31,13 @@ export function TransactionProvider({children} : TransactionProviderProps){
         loadTransactions()
     }, [])
 
-    function addTransaction(transaction : Transaction){
-        setTransactions([...transactions, transaction])
+    async function addTransaction(transaction : Omit<Transaction, 'id'>){
+        try {
+            const data = await transactionsService.createTransaction(transaction)
+            setTransactions(prev => [...prev, data])
+        } catch (error) {
+            console.error("Erro ao criar transação")
+        }
     }
 
     function deleteTransaction(id: string){
