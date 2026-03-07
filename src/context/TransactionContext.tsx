@@ -12,8 +12,21 @@ type TransactionProviderProps = {
 }
 
 export function TransactionProvider({children} : TransactionProviderProps){
-    const [transactions, setTransactions] = useState<Transaction[]>([])
-    const [loading, setLoading] = useState<boolean>(false)
+    const [transactions, setTransactions] = useState<Transaction[]>([]);
+    const [loading, setLoading] = useState<boolean>(false);
+    const totalIncome = transactions
+        .filter(transaction => transaction.type === 'income')
+        .reduce((sum, transaction) => {
+            return sum + transaction.amount
+        }, 0);
+
+    const totalExpense = transactions
+        .filter(transaction => transaction.type === 'expense')
+        .reduce((sum, transaction) => {
+            return sum + transaction.amount 
+        },0);
+
+    const balance = totalIncome - totalExpense
 
     async function loadTransactions(){
         try {
@@ -53,7 +66,11 @@ export function TransactionProvider({children} : TransactionProviderProps){
         <TransactionContext.Provider value={{
             transactions, 
             addTransaction,
-            deleteTransaction
+            deleteTransaction,
+            loading,
+            totalIncome, 
+            totalExpense, 
+            balance
         }}>
             {children}
         </TransactionContext.Provider>

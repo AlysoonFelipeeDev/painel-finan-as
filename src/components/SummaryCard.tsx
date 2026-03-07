@@ -1,12 +1,14 @@
 import styled from "styled-components"
 import type { SummaryData } from "../types/summary"
+import { useTransactions } from "../context/TransactionContext"
+import { formatCurrency } from "../utils/formartCurrency"
 
 export default function SummaryCard() {
+    const { totalIncome , totalExpense, balance} = useTransactions()
     const summaries: SummaryData[] = [
-        {title: 'Receitas', value: 'R$7,500', type: 'income', percentage: '+12%'},
-        {title: 'Despesas', value: 'R$2,500', type: 'expenses', percentage: '+8%'},
-        {title: 'Saldo Líquido', value: 'R$5,500', type: 'netBalance', percentage: '+12%'},
-        {title: 'Crescimento', value: '18%', type: 'growth', percentage: "^"},
+        {title: 'Saldo Líquido', value: balance },
+        {title: 'Receitas', value: totalIncome },
+        {title: 'Despesas', value: totalExpense },
     ]
     return (
         <>
@@ -14,8 +16,8 @@ export default function SummaryCard() {
                 <ContainerSummary>
                     <Title>{summary.title}</Title>
                     <Value>
-                        {summary.value} 
-                    <Percentage>{summary.percentage}</Percentage></Value>
+                        {formatCurrency(summary.value)} 
+                    </Value>
                 </ContainerSummary>
             )}
         </>
@@ -38,8 +40,4 @@ const Value = styled.p`
     align-items: center;
     margin-top: 10px;
     font-size: 1.5em;
-`
-const Percentage = styled.div`
-    font-size: 0.5em;
-    margin-left: 5px;
 `
