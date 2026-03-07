@@ -50,7 +50,7 @@ const ContainerHeader = styled.div`
 
 const ContainerData = styled.div`
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
     margin: 10px 20px;
     gap: 10px;
 `
