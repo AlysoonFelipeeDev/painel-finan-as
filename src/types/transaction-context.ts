@@ -2,6 +2,6 @@ import type { Transaction } from "./transaction"
 
 export type TransactionContextType = {
     transactions: Transaction[];
-    addTransaction: (transaction: Transaction) => void;
+    addTransaction: (transaction: Omit<Transaction, 'id'>) => void;
     deleteTransaction: (id: string) => void
 }

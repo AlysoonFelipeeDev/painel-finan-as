@@ -1,6 +1,5 @@
 import { useState } from "react"
 import { useTransactions } from "../context/TransactionContext"
-import {v4 as uuidv4} from 'uuid'
 import styled from "styled-components"
 
 type TransactionFormProps = {
@@ -15,19 +14,19 @@ export default function TransactionForm({onCloseModal} : TransactionFormProps) {
     const [date, setDate] = useState<string>('')
     const [erro, setErro] = useState<boolean>(false)
 
-    function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+    async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault()
-        const newTransaction = {id: uuidv4(),description, amount: Number(amount), type, date}
-        if(!description || !amount || !type || !date ) {
+        setErro(false)
+        if(!description || !amount || isNaN(Number(amount)) || !type || !date ) {
             return setErro(true)
-        } else {
-            addTransaction(newTransaction)
-            setErro(false)
-        }
-
+        } 
+        const newTransaction = {description, amount: Number(amount), type, date}
+        await addTransaction(newTransaction)
+        
         setDescription('')
         setAmount("")
         setType('income')
+        setDate("")
 
         onCloseModal()
     }
