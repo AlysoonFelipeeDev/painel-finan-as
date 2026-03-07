@@ -41,7 +41,7 @@ const Container = styled.div`
 `
 const MainContent = styled.div`
     display: grid; 
-    grid-template-rows: 110px 90px 1fr ;
+    grid-template-rows: 110px 90px 300px ;
     gap: 10px;
 `
 

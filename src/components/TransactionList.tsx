@@ -2,16 +2,20 @@ import { useState } from "react"
 import { useTransactions } from "../context/TransactionContext"
 import { formatCurrency } from "../utils/formartCurrency"
 import styled from "styled-components"
+import { CaretCircleLeftIcon, CaretCircleRightIcon } from "@phosphor-icons/react"
 
 export default function TransactionList(){
     const { transactions } = useTransactions()
     const [filter, setFilter] = useState<'all' | 'income' | 'expense'>("all")
+    const [currentPage, setCurrentPage] = useState<number>(0)
+    const itemsPage = 5
     const filteredTransactions = 
-        filter === 'all' 
-            ? transactions 
-            : filter === 'income'
-            ? transactions.filter(transaction => transaction.type === 'income')
-            : transactions.filter(transaction => transaction.type === 'expense')
+    filter === 'all' 
+    ? transactions 
+    : filter === 'income'
+    ? transactions.filter(transaction => transaction.type === 'income')
+    : transactions.filter(transaction => transaction.type === 'expense')
+    const displayedTransactions = filteredTransactions.slice(currentPage * itemsPage, (currentPage +1) * itemsPage)
 
     return (
         <>
@@ -36,7 +40,7 @@ export default function TransactionList(){
                     Despesas
                 </Choices> 
             </FilterContainer>
-            {filteredTransactions.length === 0 ?
+            {displayedTransactions.length === 0 ?
                 <p>Ainda não foram adicionados transações</p> 
                 :
                 <Table>
@@ -49,7 +53,7 @@ export default function TransactionList(){
                         </tr>
                     </thead>
                     <tbody>
-                        {filteredTransactions.map(transaction =>
+                        {displayedTransactions.map(transaction =>
                             <tr
                             key={transaction.id}
                             style={{color: transaction.type === 'income' ? 'green' : 'red'}}
@@ -67,6 +71,23 @@ export default function TransactionList(){
                     </tbody>
                 </Table>
             }
+                    <Arrows>
+                        <Next 
+                            disabled={currentPage === 0} 
+                            onClick={() => setCurrentPage(currentPage - 1)}
+                        >
+                            <CaretCircleLeftIcon size={17}/>
+                        </Next>
+
+                        <span>Página {currentPage + 1}</span>
+
+                        <Next 
+                            disabled={(currentPage + 1) * itemsPage >= filteredTransactions.length} 
+                            onClick={() => setCurrentPage(currentPage + 1)}
+                        >
+                            <CaretCircleRightIcon size={17}/>
+                        </Next>
+                    </Arrows>
             </TableContainer>
         </>
     )
@@ -130,4 +151,18 @@ const StatusTag = styled.span<{type: 'income' | 'expense'}>`
     border-radius: 5px;
     padding: 5px 8px;
     box-shadow: 0 4px 6px rgba(65, 5, 5, 0.05);
+`
+
+const Next = styled.button`
+    border: none;
+    cursor: pointer;
+    background-color: #fff;
+`
+
+const Arrows = styled.div`
+    display: flex; 
+    justify-Content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
 `
