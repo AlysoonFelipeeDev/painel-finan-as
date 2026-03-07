@@ -13,11 +13,17 @@ export default function TransactionForm({onCloseModal} : TransactionFormProps) {
     const [amount, setAmount] = useState<string>("")
     const [type, setType] = useState<'income' | 'expense'>('income')
     const [date, setDate] = useState<string>('')
+    const [erro, setErro] = useState<boolean>(false)
 
     function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault()
         const newTransaction = {id: uuidv4(),description, amount: Number(amount), type, date}
-        addTransaction(newTransaction)
+        if(!description || !amount || !type || !date ) {
+            return setErro(true)
+        } else {
+            addTransaction(newTransaction)
+            setErro(false)
+        }
 
         setDescription('')
         setAmount("")
@@ -51,6 +57,9 @@ export default function TransactionForm({onCloseModal} : TransactionFormProps) {
                     <option value='expense'>Despesa</option>
                 </select>
                 <input type="date" value={date} onChange={(e) => setDate(e.target.value)}/>
+
+                {erro && <Erro>Prencha todos os campos!</Erro>}
+
                 <button type="submit">Adicionar Transação</button>
             </Form>
         </>
@@ -80,4 +89,9 @@ const Form = styled.form`
         color: #FFF;
         cursor: pointer;
     }
+`
+
+const Erro = styled.p`
+    color: red;
+    margin-bottom: 10px;
 `
