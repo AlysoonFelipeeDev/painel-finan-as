@@ -37,7 +37,11 @@ export default function AppLayout(){
 const Container = styled.div`
     display: grid;
     grid-template-columns: 240px 1fr;
-    height: 100vh
+    height: 100vh;
+
+    @media (max-width: 900px) {
+        grid-template-columns: 80px 1fr;
+    }
 `
 const MainContent = styled.div`
     display: grid; 

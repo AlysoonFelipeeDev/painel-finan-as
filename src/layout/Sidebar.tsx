@@ -10,20 +10,20 @@ export default function Sidebar() {
                     <Icons>
                         <ChartLineUpIcon size={24} />
                     </Icons> 
-                    Visão Geral
+                    <p>Visão Geral</p>
                 </Option>
-                <Option><Icons><CreditCardIcon size={24}/></Icons> Transações</Option>
-                <Option><Icons><UserIcon size={24}/></Icons>Clientes</Option>
-                <Option><Icons><ChartBarIcon size={24}/></Icons> Relatórios</Option>
-                <Option><Icons><GearIcon size={24}/></Icons> Configurações</Option>
+                <Option><Icons><CreditCardIcon size={24}/></Icons> <p>Transações</p></Option>
+                <Option><Icons><UserIcon size={24}/></Icons><p>Clientes</p></Option>
+                <Option><Icons><ChartBarIcon size={24}/></Icons> <p>Relatórios</p></Option>
+                <Option><Icons><GearIcon size={24}/></Icons> <p>Configurações</p></Option>
             </Options>
             <Logout>
-                <p>
+                <div>
                     <Icons>
                         <PowerIcon size={24} color="red"/>
                     </Icons> 
-                    Sair
-                </p>
+                    <p>Sair</p>
+                </div>
             </Logout>
         </Container>
     )
@@ -33,6 +33,11 @@ const Container = styled.div`
     background-color: #4D6890;
     grid-column: 1;
     position: relative;
+    p {
+        @media (max-width: 900px) {
+            display: none;
+        }
+    }
 `
 
 const Title = styled.h1`
@@ -42,6 +47,10 @@ const Title = styled.h1`
     margin-top: 20px;
     color: #FFF;
     font-size: 1.5em;
+
+    @media (max-width: 900px) {
+        display: none;
+    }
 `
 const Options = styled.ul`
     display: flex;
@@ -59,7 +68,7 @@ const Option = styled.li`
         transition: background-color 0.2s ease-in-out;
         &:hover {
         background-color: #29446A;
-    }
+    } 
 `
 
 const Logout = styled.button`
@@ -72,13 +81,20 @@ const Logout = styled.button`
     cursor: pointer;
     background-color: #3C557D;
     transition: background-color 0.2s ease-in-out;
-    p{
+    div{
         display: flex;
         align-items: center;
         margin-left: 20px;
         color: #fff;
+        @media (max-width: 900px){
+            margin-left: 10px;
+        }
     } &:hover {
         background-color: #29446A;
+    } p {
+        @media (max-width: 900px) {
+            display: none;
+        }
     }
 `
 
