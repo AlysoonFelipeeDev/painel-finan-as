@@ -2,10 +2,10 @@ import { useState } from "react"
 import { useTransactions } from "../context/TransactionContext"
 import { formatCurrency } from "../utils/formartCurrency"
 import styled from "styled-components"
-import { CaretCircleLeftIcon, CaretCircleRightIcon } from "@phosphor-icons/react"
+import { CaretCircleLeftIcon, CaretCircleRightIcon, TrashIcon } from "@phosphor-icons/react"
 
 export default function TransactionList(){
-    const { transactions } = useTransactions()
+    const { transactions, loading, deleteTransaction } = useTransactions()
     const [filter, setFilter] = useState<'all' | 'income' | 'expense'>("all")
     const [currentPage, setCurrentPage] = useState<number>(0)
     const itemsPage = 5
@@ -16,6 +16,16 @@ export default function TransactionList(){
     ? transactions.filter(transaction => transaction.type === 'income')
     : transactions.filter(transaction => transaction.type === 'expense')
     const displayedTransactions = filteredTransactions.slice(currentPage * itemsPage, (currentPage +1) * itemsPage)
+
+    function handleDelete(id: string){
+        const confirmDelete = window.confirm('Deseja remover a transação?')
+        if(!confirmDelete) return
+
+        deleteTransaction(id)
+    }
+
+    if (loading) return <p>Carregando...</p>
+    if(filteredTransactions.length === 0) return <p>Ainda não foram adicionados transações</p> 
 
     return (
         <>
@@ -40,9 +50,6 @@ export default function TransactionList(){
                     Despesas
                 </Choices> 
             </FilterContainer>
-            {displayedTransactions.length === 0 ?
-                <p>Ainda não foram adicionados transações</p> 
-                :
                 <Table>
                     <thead>
                         <tr>
@@ -66,11 +73,15 @@ export default function TransactionList(){
                                 </td>
                                 <td>{transaction.date}</td>
                                 <td style={{ color: transaction.type === 'income' ? "#198f69" : "#d11d1d" }}> {formatCurrency(transaction.amount)}</td>
+                                <DeleteButton
+                                    onClick={() => handleDelete(transaction.id)}
+                                >
+                                    <TrashIcon size={17}/>
+                                </DeleteButton>
                             </tr>
                         )}
                     </tbody>
                 </Table>
-            }
                     <Arrows>
                         <Next 
                             disabled={currentPage === 0} 
@@ -165,4 +176,14 @@ const Arrows = styled.div`
     align-items: center;
     gap: 10px;
     margin-top: 20px;
+`
+
+const DeleteButton = styled.button`
+    opacity: 0;
+    border: none;
+    cursor: pointer;
+    background-color: #fff;
+    &:hover {
+        opacity: 1;
+    }
 `
