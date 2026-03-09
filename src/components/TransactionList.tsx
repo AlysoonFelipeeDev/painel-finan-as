@@ -1,23 +1,22 @@
-import { useState } from "react"
 import { useTransactions } from "../context/TransactionContext"
 import { formatCurrency } from "../utils/formartCurrency"
 import styled from "styled-components"
 import { CaretCircleLeftIcon, CaretCircleRightIcon, TrashIcon } from "@phosphor-icons/react"
 import toast from "react-hot-toast"
 import Swal from "sweetalert2"
+import { useTransacationFilters } from "../hooks/useTransactionFilters"
 
 export default function TransactionList(){
     const { transactions, loading, deleteTransaction } = useTransactions()
-    const [filter, setFilter] = useState<'all' | 'income' | 'expense'>("all")
-    const [currentPage, setCurrentPage] = useState<number>(0)
+    const {
+        filter,
+        setFilter,
+        currentPage,
+        setCurrentPage,
+        displayedTransactions,
+        filteredTransactions
+    } = useTransacationFilters(transactions)
     const itemsPage = 5
-    const filteredTransactions = 
-    filter === 'all' 
-    ? transactions 
-    : filter === 'income'
-    ? transactions.filter(transaction => transaction.type === 'income')
-    : transactions.filter(transaction => transaction.type === 'expense')
-    const displayedTransactions = filteredTransactions.slice(currentPage * itemsPage, (currentPage +1) * itemsPage)
 
     async function handleDelete(id: string){
         const result = await Swal.fire({
