@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { useTransactions } from "../context/TransactionContext"
 import styled from "styled-components"
+import toast from "react-hot-toast"
 
 type TransactionFormProps = {
     onCloseModal: () => void
@@ -22,6 +23,7 @@ export default function TransactionForm({onCloseModal} : TransactionFormProps) {
         } 
         const newTransaction = {description, amount: Number(amount), type, date}
         await addTransaction(newTransaction)
+        toast.success("Transação criada com sucesso!")
         
         setDescription('')
         setAmount("")

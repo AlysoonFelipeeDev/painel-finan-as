@@ -15,7 +15,9 @@
     "axios": "^1.13.6",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "react-hot-toast": "^2.6.0",
     "styled-components": "^6.3.11",
+    "sweetalert2": "^11.26.22",
     "uuid": "^13.0.0"
   },
   "devDependencies": {

@@ -3,6 +3,8 @@ import { useTransactions } from "../context/TransactionContext"
 import { formatCurrency } from "../utils/formartCurrency"
 import styled from "styled-components"
 import { CaretCircleLeftIcon, CaretCircleRightIcon, TrashIcon } from "@phosphor-icons/react"
+import toast from "react-hot-toast"
+import Swal from "sweetalert2"
 
 export default function TransactionList(){
     const { transactions, loading, deleteTransaction } = useTransactions()
@@ -17,11 +19,20 @@ export default function TransactionList(){
     : transactions.filter(transaction => transaction.type === 'expense')
     const displayedTransactions = filteredTransactions.slice(currentPage * itemsPage, (currentPage +1) * itemsPage)
 
-    function handleDelete(id: string){
-        const confirmDelete = window.confirm('Deseja remover a transação?')
-        if(!confirmDelete) return
+    async function handleDelete(id: string){
+        const result = await Swal.fire({
+            title: "Remover transação?",
+            text: "Essa ação não pode ser desfeita.",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Sim, remover",
+            cancelButtonText: "Cancelar"
+        })
 
-        deleteTransaction(id)
+        if (result.isConfirmed) {
+            deleteTransaction(id)
+            toast.success("Transação removida")
+        }
     }
 
     if (loading) return <p>Carregando...</p>
