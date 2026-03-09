@@ -19,18 +19,22 @@ export default function TransactionList(){
     const itemsPage = 5
 
     async function handleDelete(id: string){
-        const result = await Swal.fire({
-            title: "Remover transação?",
-            text: "Essa ação não pode ser desfeita.",
-            icon: "warning",
-            showCancelButton: true,
-            confirmButtonText: "Sim, remover",
-            cancelButtonText: "Cancelar"
-        })
-
-        if (result.isConfirmed) {
-            deleteTransaction(id)
-            toast.success("Transação removida")
+        try {
+            const result = await Swal.fire({
+                title: "Remover transação?",
+                text: "Essa ação não pode ser desfeita.",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Sim, remover",
+                cancelButtonText: "Cancelar"
+            })
+    
+            if (result.isConfirmed) {
+                await deleteTransaction(id)
+                toast.success("Transação removida")
+            }
+        } catch (error) {
+            toast.error("Erro ao excluir transação!")
         }
     }
 

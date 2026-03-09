@@ -17,20 +17,25 @@ export default function TransactionForm({onCloseModal} : TransactionFormProps) {
 
     async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault()
-        setErro(false)
+            setErro(false)
         if(!description || !amount || isNaN(Number(amount)) || !type || !date ) {
             return setErro(true)
         } 
-        const newTransaction = {description, amount: Number(amount), type, date}
-        await addTransaction(newTransaction)
-        toast.success("Transação criada com sucesso!")
-        
-        setDescription('')
-        setAmount("")
-        setType('income')
-        setDate("")
-
-        onCloseModal()
+        try {
+            const newTransaction = {description, amount: Number(amount), type, date}
+            await addTransaction(newTransaction)
+            toast.success("Transação criada com sucesso!")
+            
+            setDescription('')
+            setAmount("")
+            setType('income')
+            setDate("")
+    
+            onCloseModal()
+            
+        } catch (error) {
+            toast.error("Não foi possível salavar a transação. Tente novamente!")
+        }
     }
 
     return (

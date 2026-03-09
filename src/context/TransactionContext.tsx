@@ -51,6 +51,7 @@ export function TransactionProvider({children} : TransactionProviderProps){
             setTransactions(prev => [...prev, data])
         } catch (error) {
             console.error("Erro ao criar transação")
+            throw error
         }
     }
 
@@ -60,6 +61,7 @@ export function TransactionProvider({children} : TransactionProviderProps){
             setTransactions(prev => prev.filter(transaction => transaction.id !== id))
         } catch (error) {
             console.error(error)
+            throw error
         }
     }
 
