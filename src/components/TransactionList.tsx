@@ -61,7 +61,7 @@ export default function TransactionList(){
                     </thead>
                     <tbody>
                         {displayedTransactions.map(transaction =>
-                            <tr
+                            <TableRow
                             key={transaction.id}
                             style={{color: transaction.type === 'income' ? 'green' : 'red'}}
                             >
@@ -72,13 +72,18 @@ export default function TransactionList(){
                                     </StatusTag>
                                 </td>
                                 <td>{transaction.date}</td>
-                                <td style={{ color: transaction.type === 'income' ? "#198f69" : "#d11d1d" }}> {formatCurrency(transaction.amount)}</td>
-                                <DeleteButton
-                                    onClick={() => handleDelete(transaction.id)}
-                                >
-                                    <TrashIcon size={17}/>
-                                </DeleteButton>
-                            </tr>
+                                <td style={{ color: transaction.type === 'income' ? "#198f69" : "#d11d1d" }}> 
+                                    {formatCurrency(transaction.amount)}
+                                </td>
+
+                                    <td>
+                                        <DeleteButton
+                                            onClick={() => handleDelete(transaction.id)}
+                                        >
+                                            <TrashIcon size={17}/>
+                                        </DeleteButton>
+                                    </td>
+                            </TableRow>
                         )}
                     </tbody>
                 </Table>
@@ -153,6 +158,7 @@ const Table = styled.table`
         border-bottom: 1px solid #f8f9fa;
         font-size: 0.95rem;
         color: #333;
+
     }
 `
 
@@ -179,11 +185,17 @@ const Arrows = styled.div`
 `
 
 const DeleteButton = styled.button`
-    opacity: 0;
-    border: none;
-    cursor: pointer;
-    background-color: #fff;
+opacity: 0;
+border: none;
+cursor: pointer;
+background-color: #fff;
+margin-left: 20px
+`
+
+const TableRow = styled.tr`
     &:hover {
+        background: #f5f7fa;
+    }&:hover ${DeleteButton} {
         opacity: 1;
     }
 `
